@@ -1,4 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dulce Cielo Azul: chocotejas artesanales rellenas de grageas de chinchin, pasas dulces y maní. Arma tu pedido y envíalo por WhatsApp. 3 chocotejas por S/ 5.00.">
+<meta property="og:title" content="Dulce Cielo Azul | Chocotejas con relleno">
+<meta property="og:description" content="Chocotejas artesanales con relleno. Elige tus sabores y pide por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./logo.png">
+<style>html{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Dulce Cielo Azul</title>
 <meta name="claude:search" content="Tienda web de chocotejas artesanales con relleno de grageas de chinchin, pasas dulces y maní. Se elige la cantidad, se arma el pedido en un carrito y se envía por WhatsApp. Diseño tierno en azul y blanco con pantalla de bienvenida con el logo.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -173,20 +183,22 @@ label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 7
 .reveal { animation: fadeUp .6s both; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
+</head>
+<body>
 
 <div id="intro" role="button" tabindex="0" aria-label="Entrar a la página">
   <span class="dot" style="width:60px;height:60px;left:12%;top:16%"></span>
   <span class="dot" style="width:36px;height:36px;right:14%;top:24%;animation-delay:-2s"></span>
   <span class="dot" style="width:80px;height:80px;right:10%;bottom:14%;animation-delay:-1s"></span>
   <span class="dot" style="width:44px;height:44px;left:16%;bottom:20%;animation-delay:-3s"></span>
-  <img src="img/logo.png" alt="Logo de Dulce Cielo Azul">
+  <img src="./logo.png" alt="Logo de Dulce Cielo Azul">
   <p>¡Bienvenido a nuestra dulce nube!</p>
   <small>Toca para entrar</small>
 </div>
 
 <header class="top">
   <div class="bar">
-    <a class="brand" href="#inicio"><img src="img/logo.png" alt=""><span>Dulce Cielo Azul</span></a>
+    <a class="brand" href="#inicio"><img src="./logo.png" alt=""><span>Dulce Cielo Azul</span></a>
     <nav aria-label="Principal">
       <a class="hide-sm" href="#chocotejas">Chocotejas</a>
       <a class="hide-sm" href="#nosotros">Nosotros</a>
@@ -210,7 +222,7 @@ label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 7
         <a class="cta" href="#chocotejas">Elegir mis chocotejas 🍫</a>
         <a class="cta ghost" href="#nosotros">Conócenos</a>
       </div>
-      <div class="art"><img src="img/logo.png" alt="Dulce Cielo Azul: dos niños felices, un corazón de rompecabezas y chocotejas"></div>
+      <div class="art"><img src="./logo.png" alt="Dulce Cielo Azul: dos niños felices, un corazón de rompecabezas y chocotejas"></div>
     </div>
     <svg class="waves" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path fill="#1e6fd9" fill-opacity=".18" d="M0 30c150-40 300 40 450 10s300-40 450-5 200 20 300 0v15H0z"/><path style="fill:var(--surface)" d="M0 40c150-25 300 20 450 5s300-25 450-2 200 10 300-3v10H0z"/></svg>
   </div>
@@ -226,7 +238,7 @@ label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 7
 
   <div class="about" id="nosotros">
     <section class="wrap" style="padding-block:56px">
-      <img src="img/logo.png" alt="Logo Dulce Cielo Azul">
+      <img src="./logo.png" alt="Logo Dulce Cielo Azul">
       <div>
         <h2>Hechas con amor, <span style="font-family:var(--font-display);font-weight:400;color:var(--choco)">pieza por pieza</span></h2>
         <p>Dulce Cielo Azul nació como un emprendimiento familiar. Cada chocoteja se baña en chocolate y se rellena con sabores que nos recuerdan a la infancia: grageas de colores, pasas dulces y el clásico maní.</p>
@@ -269,9 +281,9 @@ label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 7
   var PHONE = "51987495047";
   var PRICE = 2, PACK_N = 3, PACK_PRICE = 5;
   var PRODUCTS = [
-    { id: "chinchin", name: "Chocotejas de grageas de chinchin", short: "Grageas de chinchin", desc: "Rellenas de grageas de colores que crujen y alegran. La favorita de los más chiquitos.", badge: "Colorida", fill: "#ff8fb8", img: "img/chinchin.jpg" },
-    { id: "pasas", name: "Chocotejas de pasas dulces", short: "Pasas dulces", desc: "Pasas jugosas y dulces dentro de un abrazo de chocolate. Suaves y con mucho sabor.", badge: "Suavecita", fill: "#7a3b5e", img: "img/pasas.jpg" },
-    { id: "mani", name: "Chocotejas de maní tradicional", short: "Maní tradicional", desc: "El relleno de siempre: maní bien tostado con el sabor de la receta tradicional.", badge: "Clásica", fill: "#d9a35b", img: "img/mani.jpg" }
+    { id: "chinchin", name: "Chocotejas de grageas de chinchin", short: "Grageas de chinchin", desc: "Rellenas de grageas de colores que crujen y alegran. La favorita de los más chiquitos.", badge: "Colorida", fill: "#ff8fb8", img: "./chinchin.jpg" },
+    { id: "pasas", name: "Chocotejas de pasas dulces", short: "Pasas dulces", desc: "Pasas jugosas y dulces dentro de un abrazo de chocolate. Suaves y con mucho sabor.", badge: "Suavecita", fill: "#7a3b5e", img: "./pasas.jpg" },
+    { id: "mani", name: "Chocotejas de maní tradicional", short: "Maní tradicional", desc: "El relleno de siempre: maní bien tostado con el sabor de la receta tradicional.", badge: "Clásica", fill: "#d9a35b", img: "./mani.jpg" }
   ];
 
   function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
@@ -414,4 +426,5 @@ label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 7
 })();
 </script>
 
-</body></html>
+</body>
+</html>
