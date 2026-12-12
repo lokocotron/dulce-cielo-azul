@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dulce Cielo Azul</title>
+<meta name="claude:search" content="Tienda web de chocotejas artesanales con relleno de grageas de chinchin, pasas dulces y maní. Se elige la cantidad, se arma el pedido en un carrito y se envía por WhatsApp. Diseño tierno en azul y blanco con pantalla de bienvenida con el logo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pacifico&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: intro con logo -> cabecera pegajosa -> portada con nubes -> 3 tarjetas de chocotejas -> historia -> contacto. Carrito en panel lateral. */
+:root {
+  --bg: #f3f8ff;
+  --surface: #ffffff;
+  --blue: #1e6fd9;
+  --blue-deep: #124a9c;
+  --blue-soft: #dcebff;
+  --choco: #6b3a1e;
+  --ink: #17304f;
+  --muted: #5b7392;
+  --pink: #ff8fb8;
+  --line: #cfe1fa;
+  --shadow: rgba(30, 111, 217, .18);
+  --font-display: "Pacifico", "Brush Script MT", cursive;
+  --font-head: "Baloo 2", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1b33; --surface: #12284a; --blue: #6aa8ff; --blue-deep: #a9ccff; --blue-soft: #1b3a6b;
+    --choco: #e0b08a; --ink: #eaf2ff; --muted: #9db6d9; --pink: #ff8fb8; --line: #25467a; --shadow: rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1b33; --surface: #12284a; --blue: #6aa8ff; --blue-deep: #a9ccff; --blue-soft: #1b3a6b;
+  --choco: #e0b08a; --ink: #eaf2ff; --muted: #9db6d9; --pink: #ff8fb8; --line: #25467a; --shadow: rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0; text-wrap: balance; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+
+/* ---------- Intro ---------- */
+#intro {
+  position: fixed; inset: 0; z-index: 100; background: #fff; display: grid; place-items: center; align-content: center; gap: 14px;
+  transition: opacity .7s ease, visibility .7s; cursor: pointer; padding: 20px; text-align: center;
+}
+#intro.hide { opacity: 0; visibility: hidden; }
+#intro img { width: min(70vw, 340px); height: auto; border-radius: 50%; animation: pop 1s cubic-bezier(.2,1.4,.4,1) both; box-shadow: 0 18px 50px rgba(30,111,217,.25); }
+#intro p { margin: 0; font-family: var(--font-display); color: #1e6fd9; font-size: 1.4rem; animation: fadeUp .8s .8s both; }
+#intro small { color: #5b7392; animation: fadeUp .8s 1.4s both; }
+#intro .dot { position: absolute; border-radius: 50%; background: #dcebff; animation: float 5s ease-in-out infinite; }
+@keyframes pop { 0% { transform: scale(.2) rotate(-12deg); opacity: 0 } 100% { transform: scale(1) rotate(0); opacity: 1 } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-16px) } }
+
+/* ---------- Cabecera ---------- */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 2px dashed var(--line); }
+.bar { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand img { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
+.brand span { font-family: var(--font-display); color: var(--blue); font-size: 1.25rem; white-space: nowrap; }
+nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+nav a { text-decoration: none; font-family: var(--font-head); font-weight: 700; padding: 6px 12px; border-radius: 999px; color: var(--muted); }
+nav a:hover { background: var(--blue-soft); color: var(--blue-deep); }
+.cartbtn { background: var(--blue); color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font-family: var(--font-head); font-weight: 700; display: flex; gap: 8px; align-items: center; box-shadow: 0 6px 16px var(--shadow); transition: transform .15s; }
+.cartbtn:hover { transform: translateY(-2px) rotate(-2deg); }
+.cartbtn.bump { animation: bump .45s; }
+.cartbtn b { background: #fff; color: var(--blue); border-radius: 999px; min-width: 24px; padding: 0 7px; text-align: center; }
+@keyframes bump { 30% { transform: scale(1.18) rotate(-4deg) } 60% { transform: scale(.95) } }
+@media (max-width: 640px) { nav a.hide-sm { display: none; } .brand span { font-size: 1.05rem; } }
+
+/* ---------- Portada ---------- */
+.hero { position: relative; overflow: hidden; padding-block: 44px 70px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; position: relative; z-index: 2; }
+.hero .copy { min-width: 0; }
+.tag { display: inline-block; background: var(--blue-soft); color: var(--blue-deep); font-family: var(--font-head); font-weight: 700; padding: 4px 14px; border-radius: 999px; letter-spacing: .04em; font-size: .85rem; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.3rem, 6.5vw, 4rem); color: var(--blue-deep); margin-block: 14px 12px; }
+.hero h1 em { font-family: var(--font-display); font-style: normal; color: var(--choco); display: block; font-weight: 400; }
+.hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 22px; }
+.cta { display: inline-flex; gap: 8px; align-items: center; background: var(--blue); color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 800; padding: 13px 26px; border-radius: 999px; box-shadow: 0 8px 0 var(--blue-deep); transition: transform .12s, box-shadow .12s; border: 0; }
+.cta:hover { transform: translateY(3px); box-shadow: 0 5px 0 var(--blue-deep); }
+.cta.ghost { background: transparent; color: var(--blue-deep); box-shadow: inset 0 0 0 3px var(--blue); margin-left: 8px; }
+.hero .art { display: grid; place-items: center; }
+.hero .art img { width: min(100%, 360px); border-radius: 50%; box-shadow: 0 20px 50px var(--shadow); animation: sway 6s ease-in-out infinite; background: #fff; border: 6px solid var(--blue); }
+@keyframes sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) translateY(-8px) } }
+.deco { position: absolute; z-index: 1; pointer-events: none; animation: float 6s ease-in-out infinite; }
+.waves { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 50px; display: block; }
+@media (max-width: 780px) { .hero .wrap { grid-template-columns: 1fr; } .hero .art { order: -1; } .hero .art img { width: 220px; } .cta.ghost { margin: 12px 0 0; } }
+
+/* ---------- Secciones ---------- */
+section { padding-block: 56px; }
+.sect-head { text-align: center; margin-bottom: 30px; }
+.sect-head h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); color: var(--blue-deep); }
+.sect-head h2 span { font-family: var(--font-display); font-weight: 400; color: var(--choco); }
+.sect-head p { color: var(--muted); margin: 8px auto 0; max-width: 52ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 22px; }
+.card { background: var(--surface); border: 3px solid var(--line); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: transform .2s, border-color .2s, box-shadow .2s; position: relative; }
+.card:hover { transform: translateY(-6px) rotate(-.6deg); border-color: var(--blue); box-shadow: 0 16px 30px var(--shadow); }
+.card .pic { background: var(--blue-soft); border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 68%; display: block; transition: transform .35s; }
+.card:hover .pic img { transform: scale(1.06); }
+.card .pic svg { width: 88%; height: auto; }
+.card h3 { font-size: 1.35rem; color: var(--blue-deep); }
+.card p { margin: 0; color: var(--muted); font-size: .98rem; flex: 1; }
+.badge { position: absolute; top: 12px; right: 12px; background: var(--pink); color: #fff; font-family: var(--font-head); font-weight: 800; border-radius: 999px; padding: 2px 12px; font-size: .85rem; transform: rotate(6deg); }
+.buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.price { font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; color: var(--choco); }
+.price small { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.stepper { display: inline-flex; align-items: center; background: var(--blue-soft); border-radius: 999px; padding: 3px; }
+.stepper button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--surface); color: var(--blue-deep); font-weight: 800; font-size: 1.2rem; line-height: 1; }
+.stepper button:hover { background: var(--blue); color: #fff; }
+.stepper output { min-width: 32px; text-align: center; font-family: var(--font-head); font-weight: 800; color: var(--blue-deep); }
+.add { width: 100%; background: var(--blue); color: #fff; border: 0; border-radius: 16px; padding: 11px; font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; box-shadow: 0 5px 0 var(--blue-deep); transition: transform .1s, box-shadow .1s; }
+.add:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--blue-deep); }
+.promo { margin-top: 26px; text-align: center; background: var(--surface); border: 3px dashed var(--blue); border-radius: 22px; padding: 14px 18px; color: var(--blue-deep); font-family: var(--font-head); font-weight: 700; }
+
+.about { background: var(--surface); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); border-block: 2px dashed var(--line); }
+.about .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; align-items: center; }
+.about img { width: min(100%, 300px); border-radius: 50%; justify-self: center; border: 5px solid var(--blue); }
+.about h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--blue-deep); margin-bottom: 10px; }
+.about p { color: var(--muted); }
+.steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+.steps li { background: var(--blue-soft); color: var(--blue-deep); border-radius: 999px; padding: 6px 14px; font-family: var(--font-head); font-weight: 700; }
+@media (max-width: 720px) { .about .wrap { grid-template-columns: 1fr; text-align: center; } .steps { justify-content: center; } }
+
+.contact { text-align: center; }
+.phone { display: inline-flex; gap: 10px; align-items: center; background: var(--surface); border: 3px solid var(--blue); border-radius: 22px; padding: 12px 20px; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; color: var(--blue-deep); user-select: all; }
+.contact .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+footer { text-align: center; padding-block: 26px 90px; color: var(--muted); font-size: .92rem; }
+footer b { font-family: var(--font-display); font-weight: 400; color: var(--blue); font-size: 1.15rem; }
+
+/* ---------- Carrito ---------- */
+#scrim { position: fixed; inset: 0; background: rgba(10, 30, 60, .45); opacity: 0; visibility: hidden; transition: opacity .25s; z-index: 40; }
+#scrim.open { opacity: 1; visibility: visible; }
+#drawer { position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--surface); transform: translateX(105%); transition: transform .3s cubic-bezier(.3,1.2,.5,1); display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) 18px; gap: 12px; border-left: 4px solid var(--blue); border-radius: 28px 0 0 28px; }
+#drawer.open { transform: none; }
+#drawer header { display: flex; justify-content: space-between; align-items: center; }
+#drawer h2 { font-size: 1.7rem; color: var(--blue-deep); }
+.close { border: 0; background: var(--blue-soft); color: var(--blue-deep); border-radius: 50%; width: 38px; height: 38px; font-size: 1.2rem; font-weight: 800; }
+#lines { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; background: var(--bg); border-radius: 18px; padding: 10px 12px; align-items: center; }
+.line b { font-family: var(--font-head); color: var(--blue-deep); }
+.line .sub { font-family: var(--font-head); font-weight: 800; color: var(--choco); text-align: right; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+.empty svg { width: 90px; }
+.promo-line { text-align: center; background: var(--blue-soft); color: var(--blue-deep); border-radius: 14px; padding: 8px 12px; font-family: var(--font-head); font-weight: 700; font-size: .95rem; }
+label.f { display: grid; gap: 4px; font-family: var(--font-head); font-weight: 700; color: var(--blue-deep); font-size: .95rem; }
+.f input, .f textarea { font: inherit; font-family: var(--font-body); font-weight: 400; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 9px 12px; width: 100%; }
+.f input:focus, .f textarea:focus { border-color: var(--blue); outline: none; }
+.total { display: flex; justify-content: space-between; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; color: var(--blue-deep); }
+.total span:last-child { color: var(--choco); }
+.send { display: block; text-align: center; text-decoration: none; background: #25a244; color: #fff; font-family: var(--font-head); font-weight: 800; padding: 13px; border-radius: 16px; box-shadow: 0 5px 0 #1a7a31; }
+.send[aria-disabled="true"] { background: var(--line); color: var(--muted); box-shadow: none; pointer-events: none; }
+.link-clear { background: none; border: 0; color: var(--muted); text-decoration: underline; justify-self: center; }
+
+#toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); background: var(--blue-deep); color: #fff; padding: 10px 20px; border-radius: 999px; font-family: var(--font-head); font-weight: 700; z-index: 60; transition: transform .35s cubic-bezier(.3,1.5,.5,1); max-width: calc(100% - 32px); text-align: center; }
+:root[data-theme="dark"] #toast { color: #0c1b33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #toast { color: #0c1b33; } }
+#toast.show { transform: translate(-50%, 0); }
+.pop { position: fixed; pointer-events: none; z-index: 70; font-size: 22px; animation: rise 1s ease-out forwards; }
+@keyframes rise { to { transform: translate(var(--dx), -110px) scale(1.4); opacity: 0 } }
+.reveal { animation: fadeUp .6s both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+</style>
+
+<div id="intro" role="button" tabindex="0" aria-label="Entrar a la página">
+  <span class="dot" style="width:60px;height:60px;left:12%;top:16%"></span>
+  <span class="dot" style="width:36px;height:36px;right:14%;top:24%;animation-delay:-2s"></span>
+  <span class="dot" style="width:80px;height:80px;right:10%;bottom:14%;animation-delay:-1s"></span>
+  <span class="dot" style="width:44px;height:44px;left:16%;bottom:20%;animation-delay:-3s"></span>
+  <img src="img/logo.png" alt="Logo de Dulce Cielo Azul">
+  <p>¡Bienvenido a nuestra dulce nube!</p>
+  <small>Toca para entrar</small>
+</div>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#inicio"><img src="img/logo.png" alt=""><span>Dulce Cielo Azul</span></a>
+    <nav aria-label="Principal">
+      <a class="hide-sm" href="#chocotejas">Chocotejas</a>
+      <a class="hide-sm" href="#nosotros">Nosotros</a>
+      <a class="hide-sm" href="#contacto">Contacto</a>
+      <button class="cartbtn" id="openCart" aria-label="Abrir pedido">🛒 <span>Mi pedido</span> <b id="count">0</b></button>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <svg class="deco" style="left:3%;top:14%;width:54px" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8fb8" d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>
+    <svg class="deco" style="right:6%;top:10%;width:46px;animation-delay:-2s" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e6fd9" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>
+    <svg class="deco" style="right:30%;bottom:14%;width:70px;animation-delay:-4s;opacity:.7" viewBox="0 0 64 40" aria-hidden="true"><path fill="#dcebff" d="M14 38a12 12 0 0 1 0-24 16 16 0 0 1 30-2 13 13 0 0 1 6 26z"/></svg>
+    <svg class="deco" style="left:44%;top:6%;width:60px;animation-delay:-1s;opacity:.8" viewBox="0 0 64 40" aria-hidden="true"><path fill="#dcebff" d="M14 38a12 12 0 0 1 0-24 16 16 0 0 1 30-2 13 13 0 0 1 6 26z"/></svg>
+    <div class="wrap">
+      <div class="copy reveal">
+        <span class="tag">Chocotejas artesanales</span>
+        <h1>Un dulce pedacito de cielo <em>en cada bocado</em></h1>
+        <p class="lead">Chocotejas rellenas, hechas con cariño. Elige tu sabor favorito, arma tu pedido y lo recibimos por WhatsApp.</p>
+        <a class="cta" href="#chocotejas">Elegir mis chocotejas 🍫</a>
+        <a class="cta ghost" href="#nosotros">Conócenos</a>
+      </div>
+      <div class="art"><img src="img/logo.png" alt="Dulce Cielo Azul: dos niños felices, un corazón de rompecabezas y chocotejas"></div>
+    </div>
+    <svg class="waves" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path fill="#1e6fd9" fill-opacity=".18" d="M0 30c150-40 300 40 450 10s300-40 450-5 200 20 300 0v15H0z"/><path style="fill:var(--surface)" d="M0 40c150-25 300 20 450 5s300-25 450-2 200 10 300-3v10H0z"/></svg>
+  </div>
+
+  <section id="chocotejas" class="wrap" style="padding-inline:0">
+    <div class="sect-head">
+      <h2>Nuestras <span>chocotejas</span></h2>
+      <p>Tres rellenos, un mismo precio: S/ 2.00 cada una o 3 por S/ 5.00. Mezcla los sabores como quieras.</p>
+    </div>
+    <div class="grid" id="catalog"></div>
+    <div class="promo">🎉 Promo: ¡3 chocotejas por S/ 5.00! Cuenta todas las que elijas, sean del mismo sabor o mezcladas.</div>
+  </section>
+
+  <div class="about" id="nosotros">
+    <section class="wrap" style="padding-block:56px">
+      <img src="img/logo.png" alt="Logo Dulce Cielo Azul">
+      <div>
+        <h2>Hechas con amor, <span style="font-family:var(--font-display);font-weight:400;color:var(--choco)">pieza por pieza</span></h2>
+        <p>Dulce Cielo Azul nació como un emprendimiento familiar. Cada chocoteja se baña en chocolate y se rellena con sabores que nos recuerdan a la infancia: grageas de colores, pasas dulces y el clásico maní.</p>
+        <ul class="steps">
+          <li>1. Elige tus sabores</li>
+          <li>2. Arma tu pedido</li>
+          <li>3. Envíalo por WhatsApp</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section id="contacto" class="wrap contact" style="padding-inline:0">
+    <div class="sect-head">
+      <h2>Hagamos tu <span>pedido</span></h2>
+      <p>Escríbenos por WhatsApp para coordinar entrega y pago.</p>
+    </div>
+    <div class="phone" aria-label="Número de WhatsApp">📱 +51 987 495 047</div>
+    <div class="row">
+      <a class="cta" href="https://wa.me/51987495047?text=Hola%20Dulce%20Cielo%20Azul%2C%20quiero%20hacer%20un%20pedido%20de%20chocotejas" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer><b>Dulce Cielo Azul</b><br>Chocotejas con relleno · Hecho con cariño</footer>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Mi pedido" aria-hidden="true">
+  <header><h2>Mi pedido</h2><button class="close" id="closeCart" aria-label="Cerrar">✕</button></header>
+  <div id="lines"></div>
+  <label class="f" for="nombre">Tu nombre<input id="nombre" type="text" placeholder="Ej: María" maxlength="40" autocomplete="name"></label>
+  <label class="f" for="nota">Nota (entrega, hora, etc.)<textarea id="nota" rows="2" placeholder="Opcional" maxlength="160"></textarea></label>
+  <div class="total"><span>Total</span><span id="total">S/ 0.00</span></div>
+  <a class="send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp 💬</a>
+  <button class="link-clear" id="clear" type="button">Vaciar pedido</button>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var PHONE = "51987495047";
+  var PRICE = 2, PACK_N = 3, PACK_PRICE = 5;
+  var PRODUCTS = [
+    { id: "chinchin", name: "Chocotejas de grageas de chinchin", short: "Grageas de chinchin", desc: "Rellenas de grageas de colores que crujen y alegran. La favorita de los más chiquitos.", badge: "Colorida", fill: "#ff8fb8", img: "img/chinchin.jpg" },
+    { id: "pasas", name: "Chocotejas de pasas dulces", short: "Pasas dulces", desc: "Pasas jugosas y dulces dentro de un abrazo de chocolate. Suaves y con mucho sabor.", badge: "Suavecita", fill: "#7a3b5e", img: "img/pasas.jpg" },
+    { id: "mani", name: "Chocotejas de maní tradicional", short: "Maní tradicional", desc: "El relleno de siempre: maní bien tostado con el sabor de la receta tradicional.", badge: "Clásica", fill: "#d9a35b", img: "img/mani.jpg" }
+  ];
+
+  function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
+  var cart = safe(function () { return JSON.parse(localStorage.getItem("dca-cart") || "{}"); }, {});
+  var qty = {};
+  function save() { safe(function () { localStorage.setItem("dca-cart", JSON.stringify(cart)); }); }
+  function money(n) { return "S/ " + n.toFixed(2); }
+  function $(id) { return document.getElementById(id); }
+
+  function filling(p) {
+    var s = "";
+    if (p.id === "chinchin") {
+      var cols = ["#ff8fb8", "#ffd447", "#5ec8ff", "#7be0a1", "#ffffff", "#ff7a59"];
+      for (var i = 0; i < 16; i++) s += '<circle cx="' + (206 + (i % 4) * 9 - 14) + '" cy="' + (64 + Math.floor(i / 4) * 9 - 6) + '" r="3.6" fill="' + cols[i % 6] + '"/>';
+    } else if (p.id === "pasas") {
+      for (var j = 0; j < 7; j++) s += '<ellipse cx="' + (196 + (j % 3) * 14) + '" cy="' + (58 + Math.floor(j / 3) * 14) + '" rx="6" ry="4.4" fill="#4a1f3c" transform="rotate(' + (j * 40) + ' ' + (196 + (j % 3) * 14) + ' ' + (58 + Math.floor(j / 3) * 14) + ')"/>';
+    } else {
+      for (var k = 0; k < 7; k++) s += '<ellipse cx="' + (196 + (k % 3) * 14) + '" cy="' + (58 + Math.floor(k / 3) * 14) + '" rx="6.5" ry="5" fill="#f0c27a" stroke="#b9823a" stroke-width="1.2"/>';
+    }
+    return s;
+  }
+  function art(p) {
+    return '<svg viewBox="0 0 280 160" role="img" aria-label="' + p.short + '">' +
+      '<ellipse cx="100" cy="132" rx="82" ry="10" fill="#1e6fd9" opacity=".15"/>' +
+      '<g><ellipse cx="100" cy="84" rx="82" ry="46" fill="#6b3a1e"/>' +
+      '<ellipse cx="100" cy="76" rx="74" ry="38" fill="#85502b"/>' +
+      '<path d="M44 66c20-14 40 8 60-4s38-10 56 2" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>' +
+      '<path d="M50 88c20-12 36 6 56-4s34-8 50 2" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>' +
+      '<ellipse cx="66" cy="62" rx="14" ry="6" fill="#fff" opacity=".28" transform="rotate(-18 66 62)"/></g>' +
+      '<g><circle cx="212" cy="66" r="42" fill="#6b3a1e"/><circle cx="212" cy="66" r="32" fill="' + p.fill + '" opacity=".35"/>' + filling(p) + '</g>' +
+      '<path d="M236 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#1e6fd9"/><path d="M20 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff8fb8"/>' +
+      '</svg>';
+  }
+
+  var catalog = $("catalog");
+  PRODUCTS.forEach(function (p, i) {
+    qty[p.id] = 1;
+    var c = document.createElement("article");
+    c.className = "card reveal";
+    c.style.animationDelay = (i * .12) + "s";
+    c.innerHTML =
+      '<span class="badge">' + p.badge + '</span>' +
+      '<div class="pic"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>' +
+      '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
+      '<div class="buy"><div class="price">' + money(PRICE) + ' <small>c/u · 3 por S/ 5.00</small></div>' +
+      '<div class="stepper" role="group" aria-label="Cantidad de ' + p.short + '">' +
+      '<button type="button" data-act="minus" aria-label="Menos">−</button><output id="q-' + p.id + '">1</output><button type="button" data-act="plus" aria-label="Más">+</button></div></div>' +
+      '<button class="add" type="button" data-act="add">Agregar al pedido</button>';
+    c.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var a = b.getAttribute("data-act");
+      if (a === "minus") qty[p.id] = Math.max(1, qty[p.id] - 1);
+      if (a === "plus") qty[p.id] = Math.min(99, qty[p.id] + 1);
+      c.querySelector("output").textContent = qty[p.id];
+      if (a === "add") {
+        cart[p.id] = Math.min(99, (cart[p.id] || 0) + qty[p.id]);
+        var n = qty[p.id]; qty[p.id] = 1; c.querySelector("output").textContent = 1;
+        render(); toast(n + " × " + p.short + " agregadas 💙"); burst(b);
+        var cb = $("openCart"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+      }
+    });
+    catalog.appendChild(c);
+  });
+
+  function totals() {
+    var n = 0; PRODUCTS.forEach(function (p) { n += cart[p.id] || 0; });
+    var sum = Math.floor(n / PACK_N) * PACK_PRICE + (n % PACK_N) * PRICE;
+    return { n: n, sum: sum, disc: n * PRICE - sum, packs: Math.floor(n / PACK_N) };
+  }
+  function render() {
+    var t = totals();
+    $("count").textContent = t.n;
+    $("total").textContent = money(t.sum);
+    var box = $("lines");
+    if (!t.n) {
+      box.innerHTML = '<div class="empty"><svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#dcebff" d="M14 38a12 12 0 0 1 0-24 16 16 0 0 1 30-2 13 13 0 0 1 6 26z"/></svg><p>Tu pedido está vacío.<br>¡Agrega unas chocotejas ricas!</p></div>';
+    } else {
+      box.innerHTML = "";
+      PRODUCTS.forEach(function (p) {
+        if (!cart[p.id]) return;
+        var d = document.createElement("div"); d.className = "line";
+        d.innerHTML = '<b>' + p.short + '</b><span class="sub">' + money(cart[p.id] * PRICE) + '</span>' +
+          '<span style="color:var(--muted);font-size:.9rem">' + money(PRICE) + ' c/u</span>' +
+          '<div class="stepper" style="justify-self:end"><button type="button" aria-label="Menos">−</button><output>' + cart[p.id] + '</output><button type="button" aria-label="Más">+</button></div>';
+        var bs = d.querySelectorAll("button");
+        bs[0].onclick = function () { cart[p.id]--; if (cart[p.id] <= 0) delete cart[p.id]; render(); };
+        bs[1].onclick = function () { cart[p.id] = Math.min(99, cart[p.id] + 1); render(); };
+        box.appendChild(d);
+      });
+      var hint = document.createElement("div"); hint.className = "promo-line";
+      if (t.disc > 0) hint.textContent = "🎉 Promo 3 por S/ 5.00 aplicada: ahorras " + money(t.disc);
+      else hint.textContent = "💡 Con 3 chocotejas pagas solo S/ 5.00";
+      box.appendChild(hint);
+    }
+    var s = $("send");
+    s.setAttribute("aria-disabled", t.n ? "false" : "true");
+    s.href = t.n ? waLink() : "#";
+    save();
+  }
+  function waLink() {
+    var lines = ["Hola Dulce Cielo Azul 💙, quiero hacer este pedido:", ""];
+    PRODUCTS.forEach(function (p) { if (cart[p.id]) lines.push("• " + cart[p.id] + " × Chocotejas de " + p.short.toLowerCase() + " = " + money(cart[p.id] * PRICE)); });
+    var tt2 = totals();
+    if (tt2.disc > 0) lines.push("", "Promo 3 por S/ 5.00: -" + money(tt2.disc));
+    lines.push("Total: " + money(tt2.sum));
+    var nm = $("nombre").value.trim(), nt = $("nota").value.trim();
+    if (nm) lines.push("Nombre: " + nm);
+    if (nt) lines.push("Nota: " + nt);
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  ["nombre", "nota"].forEach(function (id) { $(id).addEventListener("input", function () { if (totals().n) $("send").href = waLink(); }); });
+
+  function openCart(o) {
+    $("drawer").classList.toggle("open", o); $("scrim").classList.toggle("open", o);
+    $("drawer").setAttribute("aria-hidden", o ? "false" : "true");
+  }
+  $("openCart").onclick = function () { openCart(true); };
+  $("closeCart").onclick = $("scrim").onclick = function () { openCart(false); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") openCart(false); });
+  $("clear").onclick = function () { cart = {}; render(); toast("Pedido vaciado"); };
+
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+  function burst(el) {
+    var r = el.getBoundingClientRect(), em = ["💙", "⭐", "🍫", "✨", "🤍"];
+    for (var i = 0; i < 6; i++) {
+      var s = document.createElement("span"); s.className = "pop"; s.textContent = em[i % em.length];
+      s.style.left = (r.left + r.width / 2) + "px"; s.style.top = r.top + "px"; s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      document.body.appendChild(s); setTimeout(function (x) { x.remove(); }.bind(null, s), 1000);
+    }
+  }
+
+  var intro = $("intro"), closed = false;
+  function closeIntro() { if (closed) return; closed = true; intro.classList.add("hide"); }
+  intro.addEventListener("click", closeIntro);
+  intro.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") closeIntro(); });
+  setTimeout(closeIntro, 3200);
+
+  render();
+})();
+</script>
+
+</body></html>
